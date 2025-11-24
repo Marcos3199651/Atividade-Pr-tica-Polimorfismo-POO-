@@ -1,0 +1,53 @@
+class Transporte:
+    """
+    Classe base para todos os meios de transporte.
+    Define o comportamento comum 'mover()'.
+    """
+    def mover(self):
+        """Método genérico de movimento."""
+        return "O transporte está se movendo..."
+
+class Carro(Transporte):
+    """
+    Carro, herda de Transporte e sobrescreve mover().
+    """
+    def mover(self):
+        """Comportamento específico do Carro."""
+        return "O carro está rodando pela estrada."
+
+class Moto(Transporte):
+    """
+    Moto, herda de Transporte e sobrescreve mover().
+    """
+    def mover(self):
+        """Comportamento específico da Moto."""
+        return "A moto está acelerando."
+
+class Bicicleta(Transporte):
+    """
+    Bicicleta, herda de Transporte e sobrescreve mover().
+    """
+    def mover(self):
+        """Comportamento específico da Bicicleta."""
+        return "A bicicleta está pedalando."
+
+# --- Programa Principal ---
+
+# 1. Criar objetos das classes filhas
+meu_carro = Carro()
+minha_moto = Moto()
+minha_bike = Bicicleta()
+
+# 2. Criar uma lista com os objetos (misturando os tipos)
+frota = [meu_carro, minha_moto, minha_bike]
+
+print("## 💨 Demonstração do Polimorfismo ##")
+print("-" * 35)
+
+# 3. Percorrer a lista e invocar o método 'mover()' de cada um
+for veiculo in frota:
+    mensagem = veiculo.mover()
+    # O atributo __class__.__name__ pega o nome da classe do objeto (Carro, Moto, Bicicleta)
+    print(f"Tipo: {veiculo.__class__.__name__} | Ação: {mensagem}")
+    print("-" * 35)
+    print("✅ A invocação do mesmo método 'mover()' resultou em comportamentos específicos para cada classe, demonstrando o Polimorfismo.")
